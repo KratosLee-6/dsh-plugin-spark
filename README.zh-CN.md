@@ -9,7 +9,7 @@
 
 > Spark 是一个**确定性组合工作台**（自 v0.3.0 起），不是自主技能执行器，也不是 AI 发现力基准。标签匹配只是待核查的线索，不是兼容性证明。Studio 是独立配套界面，与 DSH 工具共用同一引擎；截图并非内嵌 DSH 面板。
 
-> **仓库归属：** 本仓库仅维护 Spark DSH 插件及配套 Studio。完整产品内容、调研、UI/VI 规划、独立 App 与 Windows/Android/iOS 建设归 [AI--boom](https://github.com/KratosLee-6/AI--boom)（可能需要访问权限）。详见[仓库边界](REPOSITORY-SCOPE.md)。插件版本与测试仅代表插件交付。
+> **仓库归属：** 本仓库仅维护 Spark DSH 插件及配套 Studio。完整产品内容、调研、UI/VI 规划、独立 App 与 Windows/Android/iOS 建设归 [flashpoint](https://github.com/KratosLee-6/flashpoint)（2026-12 起完整项目在该公开仓）。详见[仓库边界](REPOSITORY-SCOPE.md)。插件版本与测试仅代表插件交付。
 
 ## 闪光点在哪里？
 
@@ -37,7 +37,7 @@ npm run studio
 
 ### 接入 DeepSeek Harness
 
-兼容范围：**`@deepseek-ai/dsh >=0.2.2-rc.1 <0.3.0`**，用 `engines.dsh` 声明；`@deepseek-ai/cordis` 4.1.0。DSH 会优先看 `engines.dsh`，有它时忽略 `peerDependencies`，且预发布版参与范围匹配，因此一个插件版本覆盖 0.2.2 整条 rc 线。已在 0.2.2-rc.1、rc.3、rc.5 上验证。DSH 仍处于开发者预览阶段：进入新的 0.3 线需要新的插件版本。本项目是独立社区插件，不代表 DeepSeek 官方产品。
+兼容范围：**`@deepseek-ai/dsh >=0.2.2-rc.1 <0.4.0`**，用 `engines.dsh` 声明；`@deepseek-ai/cordis >=4.1.0 <5.0.0`。DSH 会优先看 `engines.dsh`，有它时忽略 `peerDependencies`，且预发布版参与范围匹配，因此一个插件版本覆盖 0.2.2 与 0.3.0 的 rc 线。已在 0.2.2-rc.1、rc.3、rc.5 与 0.3.0-rc.3 上验证。DSH 仍处于开发者预览阶段：进入新的 0.4 线需要新的插件版本。本项目是独立社区插件，不代表 DeepSeek 官方产品。
 
 在已克隆并构建的项目目录运行：
 
@@ -48,7 +48,7 @@ npx --no-install dsh web --patch spark.patch.yml
 
 辅助命令写入本机插件和数据库的绝对路径，不覆盖已有 patch。移动目录后请重新生成。**不要提交生成的 patch**，其中包含本机路径。开发依赖已锁定 DSH CLI，因此上述命令不会悄悄下载另一个版本。
 
-如使用其他位置已安装的 DSH，请把生成的 patch 绝对路径交给其 `dsh web --patch` 命令，确保宿主满足锁定的 peer 版本。
+如使用其他位置已安装的 DSH，请把生成的 patch 绝对路径交给其 `dsh web --patch` 命令，确保宿主版本在 `engines.dsh` 声明的范围内。
 
 包内还声明了 bundle 清单，一条命令即可装进 profile：
 

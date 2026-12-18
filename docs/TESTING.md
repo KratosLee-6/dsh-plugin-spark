@@ -1,6 +1,16 @@
 # Test evidence / 测试证据
 
-Evidence date / 记录日期: 2026-11-22 (host alignment to DSH 0.2.2-rc.5; 0.4.3 refreshes the Studio version label and the README screenshots); v0.3.0 growth relationships and earlier evidence retained below where still applicable. Version / 版本: 0.4.3.
+Evidence date / 记录日期: 2026-12-18 (host alignment to DSH 0.3.0-rc.3); earlier evidence retained below where still applicable. Version / 版本: 0.4.4.
+
+## Host alignment / 宿主对齐 · 2026-12-18 · DSH 0.3.0-rc.3
+
+Local Windows verification on `@deepseek-ai/dsh@0.3.0-rc.3`, `@deepseek-ai/dsh-tools@0.3.0-rc.3`, `@deepseek-ai/dsh-tool-registry-native@0.3.0-rc.3` and `@deepseek-ai/cordis@4.2.1` (Node.js 24.15.0): 95/95 core+integration tests, 13/13 browser tests through the Edge channel, `tsc --noEmit`, `verify:release` (28 archive entries), and the pinned-host smoke (fresh isolated profile, absolute-path patch, four synthetic Skills, HTTP 200). Production source is unchanged from 0.4.3.
+
+DSH 0.3.0-rc.3 still admitted 0.4.3 because its range matcher uses `includePrerelease`: `0.3.0-rc.3` sorts below `<0.3.0`. 0.4.4 widens the declaration to `engines.dsh: ">=0.2.2-rc.1 <0.4.0"`; the old upper bound would reject 0.3.0 final. Upgrades that touch this plugin's surfaces: `tool-registry-roots` renamed `@deepseek-ai/dsh-tool-executor-native` to `@deepseek-ai/dsh-tool-registry-native` (root registries; `register(tool)` keeps its name), and the 0.3 `dsh-system-prompt` now injects `sessionProjections`, which injects `sessionData`. The integration test host mounts that real chain and the native root registry; the plugin's own code (`ctx.tools.register(tool)` and `defineTool`) needed no change. `bundle-row-package-selection` was read and does not affect this bundle's own row.
+
+本地以 DSH 0.3.0-rc.3 回归：95/95 核心与集成测试、13/13 浏览器测试（Edge 通道）、`tsc --noEmit`、`verify:release`（28 个归档条目）、锁定宿主冒烟（全新隔离 profile、绝对路径 patch、4 个合成技能、HTTP 200）全部通过；生产源码与 0.4.3 相同。
+
+DSH 0.3.0-rc.3 仍能加载 0.4.3，是因为范围匹配使用 `includePrerelease`：`0.3.0-rc.3` 排在 `<0.3.0` 之下。0.4.4 把声明放宽为 `engines.dsh: ">=0.2.2-rc.1 <0.4.0"`；旧上限会拒绝 0.3.0 正式版。涉及本插件 surface 的升级：`tool-registry-roots` 把 `@deepseek-ai/dsh-tool-executor-native` 改名为 `@deepseek-ai/dsh-tool-registry-native`（根注册表；`register(tool)` 保留原名），且 0.3 的 `dsh-system-prompt` 现在注入 `sessionProjections`，后者注入 `sessionData`。集成测试宿主改为挂载这条真实链路与原生根注册表；插件自身代码（`ctx.tools.register(tool)` 与 `defineTool`）无需改动。也读了 `bundle-row-package-selection`，它不影响本 bundle 自带的插件行。
 
 ## Release hygiene / 发布校准 · 2026-11-22 · 0.4.3
 

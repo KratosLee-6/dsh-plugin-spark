@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-spark",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Let skills meet, collide, and grow. Local-first skill composition for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -31,7 +31,7 @@
   },
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -75,15 +75,18 @@
     "format:check": "prettier --check src studio tests scripts *.json *.ts .github"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0"
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.4.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session-projection": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tool-registry-native": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
     "@playwright/test": "1.63.0",
     "@types/node": "26.6.1",
     "@vitest/coverage-v8": "5.0.1",

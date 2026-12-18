@@ -1,8 +1,10 @@
 import { afterEach, expect, it } from "vitest";
 import { Context } from "@deepseek-ai/cordis";
 import { ToolRuntime } from "@deepseek-ai/dsh-tools";
-import * as NativeToolExecutor from "@deepseek-ai/dsh-tool-executor-native";
+import * as NativeToolRegistry from "@deepseek-ai/dsh-tool-registry-native";
 import SystemPrompt from "@deepseek-ai/dsh-system-prompt";
+import { SessionDataService } from "@deepseek-ai/dsh-session-data";
+import SessionProjectionRegistry from "@deepseek-ai/dsh-session-projection";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -18,9 +20,12 @@ afterEach(async () => {
 async function host(config: spark.Config = {}) {
   const ctx = new Context();
   contexts.push(ctx);
+  // DSH 0.3: SystemPrompt depends on sessionProjections, which depends on sessionData.
+  await ctx.plugin(SessionDataService, {}).await();
+  await ctx.plugin(SessionProjectionRegistry, {}).await();
   await ctx.plugin(SystemPrompt, {}).await();
   await ctx.plugin(ToolRuntime, {}).await();
-  await ctx.plugin(NativeToolExecutor, {}).await();
+  await ctx.plugin(NativeToolRegistry, {}).await();
   const dataDir = mkdtempSync(join(tmpdir(), "spark-host-"));
   dirs.push(dataDir);
   const plugin = ctx.plugin(spark, { dataDir, ...config });

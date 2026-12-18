@@ -3,7 +3,7 @@
 <p align="center">A local-first skill composition plugin for DeepSeek Harness.<br>Bring two skills together. Keep the evidence. Grow a new starting point.</p>
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="#quick-start">Quick start</a> · <a href="docs/TESTING.md">Test evidence</a> · <a href="docs/ARCHITECTURE.md">Architecture</a></p>
 
-> **Repository scope:** this repository contains the Spark DSH plugin and its companion Studio. Full-product research, UI/VI planning, standalone application development and Windows/Android/iOS delivery belong to [AI--boom](https://github.com/KratosLee-6/AI--boom) (access may require permission). See [repository ownership](REPOSITORY-SCOPE.md). Plugin releases and test results cover the plugin only.
+> **Repository scope:** this repository contains the Spark DSH plugin and its companion Studio. Full-product research, UI/VI planning, standalone application development and Windows/Android/iOS delivery belong to [flashpoint](https://github.com/KratosLee-6/flashpoint), which hosts the complete project publicly since December 2026. See [repository ownership](REPOSITORY-SCOPE.md). Plugin releases and test results cover the plugin only.
 
 ![Spark Studio — real application screenshot with original synthetic examples](docs/screenshots/studio-en.png)
 
@@ -38,7 +38,7 @@ Four original, synthetic examples are included. Import your own structured JSON 
 
 ### Load into DeepSeek Harness
 
-Compatibility: **`@deepseek-ai/dsh >=0.2.2-rc.1 <0.3.0`**, declared as `engines.dsh`; `@deepseek-ai/cordis` 4.1.0. DSH evaluates `engines.dsh` first and ignores `peerDependencies` when it is present, and prereleases participate in ranges, so one plugin release spans the whole 0.2.2 rc line. Verified on 0.2.2-rc.1, rc.3 and rc.5. DSH is a developer preview: a new 0.3 line needs a new plugin release. This repository is an independent community plugin, not an official DeepSeek product.
+Compatibility: **`@deepseek-ai/dsh >=0.2.2-rc.1 <0.4.0`**, declared as `engines.dsh`; `@deepseek-ai/cordis >=4.1.0 <5.0.0`. DSH evaluates `engines.dsh` first and ignores `peerDependencies` when it is present, and prereleases participate in ranges, so one plugin release spans the 0.2.2 and 0.3.0 rc lines. Verified on 0.2.2-rc.1, rc.3, rc.5 and 0.3.0-rc.3. DSH is a developer preview: a new 0.4 line needs a new plugin release. This repository is an independent community plugin, not an official DeepSeek product.
 
 From this cloned and built repository:
 
@@ -55,7 +55,7 @@ The package declares a bundle manifest, so a profile installs it in one command:
 dsh plugin --profile web add dsh-plugin-spark   # or Plugins → Discover → Install
 ```
 
-Published on npm as [`dsh-plugin-spark`](https://www.npmjs.com/package/dsh-plugin-spark) with a SLSA provenance attestation from GitHub Actions. The install writes the dependency, adds the package to `dsh.profile.bundles`, and the bundled [`cordis.patch.yml`](cordis.patch.yml) mounts the plugin; the first boot creates `$DSH_HOME/spark/spark.db`. If your npm points at a mirror that has not synced yet, append `--registry=https://registry.npmjs.org`. Installing straight from Git works too — `dsh plugin --profile web add github:KratosLee-6/dsh-plugin-spark` — because the `prepare` script builds `dist/` during install. pnpm 11 blocks build scripts by default, so the installer will print the exact `allowBuilds` key to add to the profile's `pnpm-workspace.yaml`; approve it and re-run. To use a separate DSH installation with a generated patch instead, pass its absolute path to that installation's `dsh web --patch` command; the exact host runtime must satisfy the pinned peers.
+Published on npm as [`dsh-plugin-spark`](https://www.npmjs.com/package/dsh-plugin-spark) with a SLSA provenance attestation from GitHub Actions. The install writes the dependency, adds the package to `dsh.profile.bundles`, and the bundled [`cordis.patch.yml`](cordis.patch.yml) mounts the plugin; the first boot creates `$DSH_HOME/spark/spark.db`. If your npm points at a mirror that has not synced yet, append `--registry=https://registry.npmjs.org`. Installing straight from Git works too — `dsh plugin --profile web add github:KratosLee-6/dsh-plugin-spark` — because the `prepare` script builds `dist/` during install. pnpm 11 blocks build scripts by default, so the installer will print the exact `allowBuilds` key to add to the profile's `pnpm-workspace.yaml`; approve it and re-run. To use a separate DSH installation with a generated patch instead, pass its absolute path to that installation's `dsh web --patch` command; the host runtime must satisfy the declared `engines.dsh` range.
 
 Try this prompt in your configured DSH session:
 

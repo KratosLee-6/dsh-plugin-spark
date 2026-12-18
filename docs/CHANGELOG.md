@@ -1,5 +1,13 @@
 # Changes / 更新记录
 
+## 0.4.4 · 2026-12-18 · DSH 0.3.0-rc.3 host alignment / 宿主对齐到 DSH 0.3.0-rc.3
+
+- Widened the declared host range to `engines.dsh: ">=0.2.2-rc.1 <0.4.0"` (peer `@deepseek-ai/dsh-tools` and `@deepseek-ai/cordis` `>=4.1.0 <5.0.0`). 0.4.3 still loaded on 0.3.0-rc.3 only because DSH matches ranges with `includePrerelease` (0.3.0-rc.3 sorts below `<0.3.0`); the old upper bound would reject 0.3.0 final, so the range now covers the 0.3.0 rc line. / 把声明的宿主范围放宽为 `engines.dsh: ">=0.2.2-rc.1 <0.4.0"`（peer `@deepseek-ai/dsh-tools` 与 `@deepseek-ai/cordis` `>=4.1.0 <5.0.0`）。0.4.3 在 0.3.0-rc.3 上还能加载只因为 DSH 用 `includePrerelease` 匹配范围（0.3.0-rc.3 排在 `<0.3.0` 之下）；旧上限会拒绝 0.3.0 正式版，现在覆盖 0.3.0 的 rc 线。
+- Migrated the integration test host to DSH 0.3's tool stack: the native root registry plugin is now `@deepseek-ai/dsh-tool-registry-native` (renamed from `@deepseek-ai/dsh-tool-executor-native` by the 0.2.3-alpha.2 `tool-registry-roots` guide), and the test mounts the real `sessionData` → `sessionProjections` → `systemPrompt` chain the new `dsh-system-prompt` requires. Production source is unchanged. / 集成测试宿主迁移到 DSH 0.3 的工具栈：原生根注册表插件改为 `@deepseek-ai/dsh-tool-registry-native`（0.2.3-alpha.2 的 `tool-registry-roots` 指南把执行器包改名为根注册表），测试挂载新版 `dsh-system-prompt` 所需的真实 `sessionData` → `sessionProjections` → `systemPrompt` 依赖链。生产源码未改动。
+- Dev dependencies move to `@deepseek-ai/dsh`, `dsh-tools`, `dsh-tool-registry-native`, `dsh-system-prompt`, `dsh-session-data`, `dsh-session-projection` `0.3.0-rc.3` and `@deepseek-ai/cordis` 4.2.1. Verified: 95/95 core+integration tests, 13/13 browser tests, typecheck, `verify:release` and the pinned-host smoke on 0.3.0-rc.3. / 开发依赖升到上述 0.3.0-rc.3 与 cordis 4.2.1；在 0.3.0-rc.3 上回归通过 95/95 测试、13/13 浏览器、类型检查、发布校验与锁定宿主冒烟。
+- Documentation: links to the complete product now point to the public [flashpoint](https://github.com/KratosLee-6/flashpoint) repository (public since 2026-12-08), and README compatibility text describes the `engines.dsh` range instead of "pinned peers". No plugin features from the standalone product (model fusion, payments, evidence workflows) are copied here — repository boundaries are unchanged. / 文档：完整产品链接改指公开的 flashpoint 仓（2026-12-08 起公开）；README 兼容说明改述 `engines.dsh` 范围，不再写"锁定 peer"。主产品的功能（模型融合、支付、证据流程）未复制到插件，仓库边界不变。
+- No tool-contract or database-schema change. / 工具契约与数据库 schema 不变。
+
 ## 0.4.3 · 2026-11-22 · truthful Studio version and refreshed screenshots / 工作室版本标注与截图刷新
 
 - The Studio header version is read from the installed package manifest instead of a hardcoded `v0.2`; a server test asserts that the rendered badge equals `package.json`'s version, so a release can never ship a stale label again. / 工作室顶部的版本号改为从安装包的 `package.json` 读取，不再硬编码 `v0.2`；新增服务端测试断言徽标等于包版本，避免以后再发出过期标注。
